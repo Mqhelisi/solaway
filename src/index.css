@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-brand-bone text-brand-black font-sans;
+    font-feature-settings: "cv11", "ss01", "ss03";
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Display fonts — Bricolage Grotesque for headlines via .font-display. */
+  .font-display {
+    font-family: "Bricolage Grotesque", Inter, ui-sans-serif, system-ui, sans-serif;
+    font-optical-sizing: auto;
+  }
+
+  /* Tabular numbers everywhere — money, sizing readouts, etc. */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Smooth scrolling for anchor jumps */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Focus rings — orange, generous */
+  *:focus-visible {
+    outline: 2px solid #F26B1F;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: #F26B1F;
+    color: #FFFFFF;
+  }
+}
+
+@layer components {
+  /* Editorial container — slight asymmetry on wide screens */
+  .container-wide {
+    @apply mx-auto px-5 sm:px-8 lg:px-12 max-w-[1320px];
+  }
+  .container-narrow {
+    @apply mx-auto px-5 sm:px-8 max-w-[860px];
+  }
+
+  /* Section eyebrow — small, orange, all-caps */
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.2em] text-brand-orange;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-2xl border border-grey-200 shadow-card;
+  }
+  .card-dark {
+    @apply bg-brand-black text-white rounded-2xl;
+  }
+
+  /* Buttons — declared as @apply patterns so the Button component composes cleanly */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold text-sm transition rounded-full;
+    @apply px-5 py-3 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-lg {
+    @apply px-7 py-4 text-base;
+  }
+  .btn-primary {
+    @apply bg-brand-orange text-white hover:bg-brand-orange-dark shadow-orange-glow;
+  }
+  .btn-dark {
+    @apply bg-brand-black text-white hover:bg-brand-ink;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-brand-black hover:bg-grey-100;
+  }
+  .btn-outline {
+    @apply border border-brand-black text-brand-black hover:bg-brand-black hover:text-white;
+  }
+  .btn-outline-light {
+    @apply border border-white/30 text-white hover:bg-white hover:text-brand-black;
+  }
+
+  /* Form inputs */
+  .input {
+    @apply w-full px-4 py-3 rounded-xl border border-grey-300 bg-white text-brand-black;
+    @apply placeholder:text-grey-400 focus:border-brand-orange focus:outline-none;
+    @apply transition;
+  }
+  .input-sm {
+    @apply px-3 py-2 text-sm rounded-lg;
+  }
+  .label {
+    @apply block text-sm font-medium text-grey-700 mb-1.5;
+  }
+
+  /* Chip — used in calculator presets */
+  .chip {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium;
+    @apply border border-grey-300 bg-white hover:border-brand-black transition cursor-pointer;
+  }
+  .chip-active {
+    @apply bg-brand-black text-white border-brand-black;
+  }
+}
+
+@layer utilities {
+  /* Dotted grid for dark sections */
+  .bg-dots {
+    background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .bg-dots-dark {
+    background-image: radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
