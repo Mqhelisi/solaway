@@ -66,10 +66,10 @@ export default function Nav() {
                   "px-3 py-2 rounded-md text-sm font-medium transition relative",
                   isActive
                     ? isLandingTop
-                      ? "text-yellow"
+                      ? "text-white"
                       : "text-brand-black"
                     : isLandingTop
-                      ? "text-yellow/75 hover:text-yellow"
+                      ? "text-white/75 hover:text-white"
                       : "text-grey-600 hover:text-brand-black",
                   l.highlight && "after:content-[''] after:absolute after:left-3 after:right-3 after:bottom-1 after:h-px after:bg-brand-orange/60"
                 )

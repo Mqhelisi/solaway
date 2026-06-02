@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import cx from "clsx";
-import { CheckCircle, Zap, Sun, Factory } from "lucide-react";
+import { CheckCircle, Zap, Sun } from "lucide-react";
 
 const OPTIONS = [
   {
@@ -26,23 +26,11 @@ const OPTIONS = [
       "Ideal for farms, lodges, rural sites",
     ],
   },
-  {
-    id: "industrial",
-    title: "Industrial Power",
-    tagline: "Microgrid-scale for mines & plants.",
-    icon: Factory,
-    badge: "30 kW – 500 kW",
-    details: [
-      "Containerised PCS + ESS cabinets",
-      "500 W / 600 W solar farm arrays",
-      "Gold & coal mines, heavy manufacturing",
-    ],
-  },
 ];
 
 export default function StageSystemType({ value, onChange, onNext }) {
   return (
-    <div className="grid lg:grid-cols-3 gap-4 lg:gap-5">
+    <div className="grid lg:grid-cols-2 gap-5">
       {OPTIONS.map((opt) => {
         const active = value === opt.id;
         const Icon = opt.icon;
@@ -57,7 +45,7 @@ export default function StageSystemType({ value, onChange, onNext }) {
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.99 }}
             className={cx(
-              "text-left p-6 sm:p-7 rounded-2xl border-2 transition relative overflow-hidden",
+              "text-left p-7 sm:p-8 rounded-2xl border-2 transition relative overflow-hidden",
               active
                 ? "border-brand-orange bg-white shadow-orange-glow"
                 : "border-grey-200 bg-white hover:border-brand-black"
@@ -68,11 +56,6 @@ export default function StageSystemType({ value, onChange, onNext }) {
                 size={20}
                 className="absolute top-5 right-5 text-brand-orange fill-brand-orange/10"
               />
-            )}
-            {opt.badge && !active && (
-              <span className="absolute top-5 right-5 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-orange bg-brand-orange/10 px-2 py-1 rounded-full">
-                {opt.badge}
-              </span>
             )}
             <div
               className={cx(

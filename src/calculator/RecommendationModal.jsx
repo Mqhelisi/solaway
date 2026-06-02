@@ -11,8 +11,6 @@ import {
   MessageCircle,
   Sparkles,
   AlertTriangle,
-  Factory,
-  Fuel,
 } from "lucide-react";
 import { money, money0, wh } from "../utils/format";
 import { useSettings, whatsappLink } from "../context/SettingsContext";
@@ -33,32 +31,10 @@ export default function RecommendationModal({
   if (!preview) return null;
 
   const { sizing, items, total_usd, system_type_label } = preview;
-  const isIndustrial = preview.mode === "industrial";
-
-  // Industrial line items
-  const industrialCabinet = isIndustrial
-    ? items.find((i) => i.category === "industrial")
-    : null;
-  const industrialPanel = isIndustrial
-    ? items.find((i) => i.category === "panel")
-    : null;
-  const industrialBos = isIndustrial
-    ? items.find((i) => i.category === "sundry")
-    : null;
-
-  // Residential line items
-  const inverterRow = !isIndustrial
-    ? items.find((i) => i.category === "inverter")
-    : null;
-  const batteryRows = !isIndustrial
-    ? items.filter((i) => i.category === "battery")
-    : [];
-  const panelRow = !isIndustrial
-    ? items.find((i) => i.category === "panel")
-    : null;
-  const sundryRows = !isIndustrial
-    ? items.filter((i) => i.category === "sundry")
-    : [];
+  const inverterRow = items.find((i) => i.category === "inverter");
+  const batteryRows = items.filter((i) => i.category === "battery");
+  const panelRow = items.find((i) => i.category === "panel");
+  const sundryRows = items.filter((i) => i.category === "sundry");
   const sundrySubtotal = sundryRows.reduce((s, r) => s + r.subtotal, 0);
 
   return (
@@ -79,7 +55,7 @@ export default function RecommendationModal({
             transition={{ type: "spring", stiffness: 280, damping: 28 }}
             className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 pointer-events-none"
           >
-            <div className={`bg-white w-full ${isIndustrial ? "sm:max-w-3xl" : "sm:max-w-2xl"} rounded-t-3xl sm:rounded-3xl shadow-card-lg overflow-hidden pointer-events-auto max-h-[95vh] flex flex-col`}>
+            <div className="bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-card-lg overflow-hidden pointer-events-auto max-h-[95vh] flex flex-col">
               {/* Header */}
               <div className="bg-brand-black text-white p-5 sm:p-7 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-40 h-40 bg-sun-radial opacity-30 rounded-full blur-2xl -translate-y-1/3 translate-x-1/3" />
@@ -91,15 +67,11 @@ export default function RecommendationModal({
                   <X size={20} />
                 </button>
                 <div className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange-light mb-2">
-                  {isIndustrial ? "Indicative microgrid design" : "Recommended system"}
+                  Recommended system
                 </div>
                 <h2 className="text-display-sm font-extrabold leading-tight">
                   {sizing.custom_design_required ? (
                     <>Custom design needed</>
-                  ) : isIndustrial ? (
-                    <>
-                      {sizing.pcs_kw} kW · {sizing.ess_kwh_total} kWh
-                    </>
                   ) : (
                     <>
                       {sizing.inverter_kw}kW {system_type_label}
@@ -107,9 +79,7 @@ export default function RecommendationModal({
                   )}
                 </h2>
                 <p className="text-grey-400 mt-1 text-sm">
-                  {isIndustrial
-                    ? "Scaled for industrial sites — site survey required."
-                    : "Sized for your loads, ready to ship & install."}
+                  Sized for your loads, ready to ship & install.
                 </p>
               </div>
 
@@ -137,7 +107,7 @@ export default function RecommendationModal({
                 )}
 
                 {/* Components grid */}
-                {!isIndustrial && !showEmail && (
+                {!showEmail && (
                   <>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {inverterRow && (
@@ -232,103 +202,6 @@ export default function RecommendationModal({
                   </>
                 )}
 
-                {/* Industrial body */}
-                {isIndustrial && !showEmail && (
-                  <>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {industrialCabinet && (
-                        <Component
-                          icon={Factory}
-                          label={`${sizing.cabinets_count}× Microgrid ESS Cabinet`}
-                          name={industrialCabinet.product_name}
-                          qty={industrialCabinet.quantity}
-                          price={industrialCabinet.subtotal}
-                        />
-                      )}
-                      {industrialPanel && (
-                        <Component
-                          icon={Sun}
-                          label="Solar farm"
-                          name={industrialPanel.product_name}
-                          qty={industrialPanel.quantity}
-                          price={industrialPanel.subtotal}
-                        />
-                      )}
-                      {industrialBos && (
-                        <Component
-                          icon={Sparkles}
-                          label="Balance of system"
-                          name={industrialBos.product_name}
-                          qty={industrialBos.quantity}
-                          price={industrialBos.subtotal}
-                          hideQty
-                        />
-                      )}
-                      <Component
-                        icon={Cpu}
-                        label="PCS rating · DC array"
-                        name={`${sizing.pcs_kw} kW PCS · ${sizing.array_dc_kw.toFixed(1)} kW DC`}
-                        hideQty
-                      />
-                    </div>
-
-                    {/* Industrial metrics */}
-                    <div className="bg-grey-50 rounded-2xl p-5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                      <Metric
-                        icon={Zap}
-                        label="Peak demand"
-                        value={`${Math.round(sizing.peak_kw || sizing.pcs_required_kw || 0)} kW`}
-                      />
-                      <Metric
-                        icon={TrendingUp}
-                        label="Annual yield"
-                        value={`${(sizing.annual_yield_kwh / 1000).toFixed(0)} MWh`}
-                      />
-                      <Metric
-                        icon={Sun}
-                        label="Renewable fraction"
-                        value={`${Math.round((sizing.renewable_fraction || 0) * 100)}%`}
-                      />
-                      <Metric
-                        icon={Fuel}
-                        label="Diesel offset"
-                        value={`${((sizing.diesel_offset_litres_per_year || 0) / 1000).toFixed(0)}k L/yr`}
-                      />
-                    </div>
-
-                    {sizing.warnings?.length > 0 && (
-                      <div className="space-y-2">
-                        {sizing.warnings.map((w, i) => (
-                          <div
-                            key={i}
-                            className="flex items-start gap-2 text-xs text-grey-600"
-                          >
-                            <AlertTriangle
-                              size={14}
-                              className="text-brand-orange mt-0.5 shrink-0"
-                            />
-                            <span>{w}</span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="flex items-end justify-between pt-5 border-t border-grey-200">
-                      <div>
-                        <div className="text-xs uppercase tracking-wider text-grey-500">
-                          Indicative total (ex-works, USD)
-                        </div>
-                        <div className="text-4xl sm:text-5xl font-extrabold tabular-nums tracking-tight mt-1">
-                          {money0(total_usd)}
-                        </div>
-                      </div>
-                      <p className="text-xs text-grey-500 max-w-[14rem] text-right hidden sm:block">
-                        Engineering, civils, transformers & commissioning quoted after site survey.
-                      </p>
-                    </div>
-                  </>
-                )}
-
                 {showEmail && (
                   <div>
                     <h3 className="text-xl font-bold mb-1">Where should we send it?</h3>
@@ -352,16 +225,14 @@ export default function RecommendationModal({
                     onClick={onEditLoads}
                     className="text-grey-700"
                   >
-                    {isIndustrial ? "← Edit my site" : "← Edit my loads"}
+                    ← Edit my loads
                   </Button>
                   <div className="flex flex-col sm:flex-row gap-2">
                     <Button
                       variant="outline"
                       href={whatsappLink(
                         settings.notification_whatsapp,
-                        isIndustrial
-                          ? `Hi, I used the industrial sizing tool. Indicative ${sizing.pcs_kw} kW microgrid for a ${preview.site_type_label || "industrial"} site. I'd like to discuss a site survey.`
-                          : `Hi, I just used the sizing tool. My quote came to ${money0(total_usd)} for a ${sizing.inverter_kw}kW system. I'd like to discuss it.`
+                        `Hi, I just used the sizing tool. My quote came to ${money0(total_usd)} for a ${sizing.inverter_kw}kW system. I'd like to discuss it.`
                       )}
                     >
                       <MessageCircle size={16} /> Chat on WhatsApp
